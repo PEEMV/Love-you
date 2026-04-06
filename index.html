@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Message for You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: 'Kanit', sans-serif;
+            overflow: hidden; /* กันสกอร์บาร์โผล่ตอนปุ่มหนี */
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            z-index: 11;
+        }
+
+        #noBtn {
+            background-color: #fce4ec;
+            color: #ad1457;
+            position: absolute;
+            left: 55%; /* ตำแหน่งเริ่มต้น */
+        }
+
+        .success-img {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="content">
+            <div style="font-size: 50px; margin-bottom: 10px;">💖</div>
+            <h1>เป็นแฟนได้ยังง้าบบ?
+            <div class="btn-group">
+                <button id="yesBtn" onclick="accepted()">ตกลง</button>
+                <button id="noBtn" ontouchstart="moveNoButton()" onclick="moveNoButton()">ไม่เอา</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            
+            // ขอบเขตการสุ่ม (ให้อยู่ภายในหน้าจอ แต่ไม่ทับการ์ดจนกดไม่ได้)
+            const padding = 20;
+            const maxWidth = window.innerWidth - btn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - btn.offsetHeight - padding;
+
+            const randomX = Math.random() * maxWidth;
+            const randomY = Math.random() * maxHeight;
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.zIndex = '999';
+        }
+
+        function accepted() {
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="success-img">🎉</div>
+                <img src="https://www.bing.com/th/id/OGC.5b1b22d6e448cdf50788df8bfaffe1de?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia4.giphy.com%2fmedia%2fv1.Y2lkPTc5MGI3NjExbzQxeHNyNWxuaDN3cmw1MXdqNHFsM25naHA1bXMxcTB4dnMzaHZyciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw%2fuPhUfphoXUHiwVFiLi%2fgiphy.gif&ehk=EnNdV1EAcV3qDlkYOXmTVjN46AGaSXRjgdQ7sjMyIoM%3d" style="width:100%">
+                <h1 style="color: #2e7d32;">เย่ๆๆๆ</h1>
+                <h1 style="color: #2e7d32;">รักแฟนนน ❤️</h1>
+                <p style="color: #666;">จุ๊บๆๆๆ</p>
+                <div style="margin-top: 20px; font-size: 30px;">👩‍❤️‍👨✨</div>
+            `;
+            // หยุดการขยับของปุ่ม No
+            document.body.style.backgroundColor = '#f8bbd0';
+        }
+    </script>
+</body>
+</html>
